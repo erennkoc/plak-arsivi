@@ -86,7 +86,7 @@ function pikabaKoy(album) {
   [
     ["Yıl", album.yil],
     ["Tür", album.tur],
-    ["Kondisyon", album.kondisyon],
+    ["Durum", durumOgesi(album.durum)],
     ["Fiyat", fiyatBicimle(album.fiyat)],
     ["Raf", album.raf],
   ].forEach(([etiket, deger]) => {
@@ -94,7 +94,7 @@ function pikabaKoy(album) {
     const dt = document.createElement("dt");
     dt.textContent = etiket;
     const dd = document.createElement("dd");
-    dd.textContent = deger;
+    dd.append(deger);
     kutu.append(dt, dd);
     kunye.append(kutu);
   });
@@ -254,9 +254,14 @@ seciliFavori.addEventListener("click", () => {
 
 /* ---------- Başlangıç ---------- */
 
-/** Ana sayfadan gelen ?onyil=1970 parametresini uygular. */
-function adrestekiOnyiliUygula() {
-  const onyil = new URLSearchParams(window.location.search).get("onyil");
+/** Ana sayfadan gelen ?onyil=1970 ya da ?tur=Rock parametresini uygular. */
+function adrestekiSecimiUygula() {
+  const parametreler = new URLSearchParams(window.location.search);
+  const tur = parametreler.get("tur");
+  if (tur && [...turSecimi.options].some((secenek) => secenek.value === tur)) {
+    turSecimi.value = tur;
+  }
+  const onyil = parametreler.get("onyil");
   if (onyil && onyilDugmeleri.querySelector(`[data-onyil="${CSS.escape(onyil)}"]`)) {
     onyilSec(onyil);
   }
@@ -272,7 +277,7 @@ async function arsiviBaslat() {
       turSecenekleriniDoldur(tumAlbumler);
       onyilDugmeleriniDoldur(tumAlbumler);
     }
-    adrestekiOnyiliUygula();
+    adrestekiSecimiUygula();
 
     // Adreste #albüm varsa onu, yoksa kasadaki ilk plağı pikaba koy.
     const adrestekiId = window.location.hash.slice(1);

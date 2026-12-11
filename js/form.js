@@ -64,7 +64,7 @@ function alaniDenetle(alan) {
     }
 
     case "kondisyon-sec":
-      return deger ? "" : "Kabul edeceğiniz en düşük kondisyonu seçin.";
+      return deger ? "" : "Kabul edeceğiniz en düşük durumu seçin.";
 
     case "mesaj":
       if (!deger) return "Aradığınız baskıyı ya da plağı birkaç cümleyle anlatın.";
@@ -177,7 +177,7 @@ function oncekiOnerileriGoster() {
     const ayrinti = document.createElement("span");
     ayrinti.className = "soluk";
     const tarih = new Date(oneri.tarih).toLocaleDateString("tr-TR");
-    ayrinti.textContent = ` (${oneri.kondisyon} ve üstü, ${tarih})`;
+    ayrinti.textContent = ` (en az "${oneri.kondisyon}", ${tarih})`;
     satir.append(ad, ayrinti);
     oncekiOneriler.append(satir);
   });
@@ -210,7 +210,7 @@ oneriFormu.addEventListener("submit", (olay) => {
   localStorage.removeItem(TASLAK_ANAHTARI);
 
   // Kullanıcının yazdıkları ekrana yalnızca textContent ile yazılır.
-  basariMetni.textContent = `Teşekkürler ${oneri.ad}. ${oneri.sanatci}, ${oneri.album} plağını ${oneri.kondisyon} ve üstü kondisyonda arayacağız. Bulduğumuzda ${oneri.eposta} adresine yazacağız.`;
+  basariMetni.textContent = `Teşekkürler ${oneri.ad}. ${oneri.sanatci}, ${oneri.album} plağını en az "${oneri.kondisyon}" durumda arayacağız. Bulduğumuzda ${oneri.eposta} adresine yazacağız.`;
 
   oneriFormu.reset();
   taslakDurumu.textContent = "";

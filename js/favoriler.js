@@ -31,7 +31,8 @@ function favoriSatiriOlustur(album, sira) {
   const baslik = document.createElement("h4");
   baslik.textContent = `${album.album}, ${album.sanatci}`;
   const ayrinti = document.createElement("p");
-  ayrinti.textContent = `${album.yil}. Kondisyon ${album.kondisyon}. Raf ${album.raf}.`;
+  ayrinti.textContent = `${album.yil}. Raf ${album.raf}. `;
+  ayrinti.append(durumOgesi(album.durum));
   bilgi.append(baslik, ayrinti);
 
   const eylem = document.createElement("div");

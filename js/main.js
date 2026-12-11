@@ -18,6 +18,25 @@ function kapakYolu(album) {
   return `img/kapaklar/${album.id}.svg`;
 }
 
+/** Plak durum puanının (1-4) adları. */
+const DURUM_ADLARI = { 4: "Yeni gibi", 3: "Çok iyi", 2: "İyi", 1: "Yıpranmış" };
+
+/** Durum puanını "●●●○ Çok iyi" biçiminde bir öğe olarak döndürür. */
+function durumOgesi(puan) {
+  const kutu = document.createElement("span");
+  kutu.className = "durum-puani";
+  kutu.setAttribute("aria-label", `4 üzerinden ${puan}: ${DURUM_ADLARI[puan]}`);
+  const noktalar = document.createElement("span");
+  noktalar.className = "puan";
+  noktalar.setAttribute("aria-hidden", "true");
+  noktalar.textContent = "●".repeat(puan) + "○".repeat(4 - puan);
+  const ad = document.createElement("span");
+  ad.setAttribute("aria-hidden", "true");
+  ad.textContent = ` ${DURUM_ADLARI[puan]}`;
+  kutu.append(noktalar, ad);
+  return kutu;
+}
+
 /** Kapak görseli için anlamlı alt metin. */
 function kapakAltMetni(album) {
   return `${album.sanatci}, ${album.album} (${album.yil}) albümü için temsili, soyut kapak çizimi`;
