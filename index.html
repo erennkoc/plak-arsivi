@@ -8,17 +8,17 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Shrikhand&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema.js"></script>
   <script src="js/main.js" defer></script>
   <script src="js/anasayfa.js" defer></script>
 </head>
-<body>
+<body class="sayfa-anasayfa">
   <a class="atla" href="#icerik">İçeriğe geç</a>
   <header class="site-ust">
     <a class="marka" href="index.html">
-      <img src="img/logo.svg" alt="Bordo ve hardal etiketli siyah plak logosu" width="40" height="40">
+      <img src="img/logo.svg" alt="Turuncu etiketli siyah plak biçiminde Plak Arşivi logosu" width="44" height="44">
       <span>Plak Arşivi</span>
     </a>
     <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
@@ -29,55 +29,62 @@
         <li><a href="favoriler.html">Favoriler</a></li>
         <li><a href="iletisim.html">Albüm öner</a></li>
       </ul>
-      <button class="tema-dugmesi" type="button" aria-pressed="false">Gece modu</button>
+      <button class="tema-dugmesi" type="button" aria-pressed="false">Gündüz modu</button>
     </nav>
   </header>
 
   <main id="icerik">
     <section class="vitrin" aria-labelledby="vitrin-baslik">
       <div class="vitrin-metin">
-        <h1 id="vitrin-baslik">Raflardaki her plak, kondisyonu ve fiyatıyla burada.</h1>
-        <p class="giris">Anadolu rock'tan doksanların rock'ına, dükkândaki ikinci el plakları tek tek kaydettik. Arşivde arayın, beğendiklerinizi favorilere ayırın, rafta göremediğinizi bize sorun.</p>
-        <a class="dugme" href="arsiv.html">Arşive göz at</a>
+        <h1 id="vitrin-baslik">Kasayı karıştır.</h1>
+        <p class="giris">Anadolu rock'tan iki binlerin rock'ına, dükkândaki ikinci el plakların hepsi burada. Kondisyonu, fiyatı ve raf numarasıyla.</p>
+        <div class="vitrin-eylem">
+          <a class="dugme" href="arsiv.html">Arşive gir</a>
+          <button type="button" class="dugme dugme-cizgi" id="plak-dugmesi" aria-pressed="true">Plağı durdur</button>
+        </div>
       </div>
 
-      <figure class="pikap" aria-labelledby="pikap-yazi">
-        <div class="pikap-sahne">
-          <img class="pikap-kapak" id="pikap-kapak" src="img/kapaklar/elektronik-turkuler.svg" alt="Haftanın albümü için temsili, soyut kapak çizimi" width="300" height="300">
-          <div class="plak donuyor" id="plak" aria-hidden="true">
-            <span class="plak-etiket" id="plak-etiket">Plak Arşivi</span>
-          </div>
+      <div class="vitrin-pikap" aria-hidden="true">
+        <div class="plak buyuk-plak donuyor" id="plak">
+          <svg class="plak-etiket" viewBox="0 0 200 200">
+            <defs>
+              <path id="etiket-yolu" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/>
+            </defs>
+            <circle cx="100" cy="100" r="96" class="etiket-zemin"/>
+            <text class="etiket-yazi"><textPath href="#etiket-yolu" id="etiket-metni">Plak Arşivi · 33⅓ devir · Haftanın albümü · </textPath></text>
+            <circle cx="100" cy="100" r="6" class="etiket-delik"/>
+          </svg>
         </div>
-        <figcaption id="pikap-yazi">
-          <button type="button" class="kucuk-dugme" id="plak-dugmesi" aria-pressed="true">Plağı durdur</button>
-        </figcaption>
-      </figure>
+      </div>
     </section>
 
     <section class="haftanin" aria-labelledby="haftanin-baslik">
-      <h2 id="haftanin-baslik">Haftanın albümü</h2>
       <div class="durum" id="haftanin-durum" role="status"></div>
       <article class="haftanin-album" id="haftanin-album" hidden>
-        <h3 id="haftanin-ad"></h3>
-        <p class="haftanin-sanatci" id="haftanin-sanatci"></p>
-        <p id="haftanin-not"></p>
-        <dl class="kunye" id="haftanin-kunye"></dl>
-        <a class="dugme dugme-ikincil" id="haftanin-baglanti" href="arsiv.html">Arşivde gör</a>
+        <img class="haftanin-kapak" id="haftanin-kapak" src="img/kapaklar/elektronik-turkuler.svg" alt="Haftanın albümü için temsili, soyut kapak çizimi" width="300" height="300">
+        <div class="haftanin-metin">
+          <h2 id="haftanin-baslik">Haftanın albümü</h2>
+          <h3 id="haftanin-ad"></h3>
+          <p class="haftanin-sanatci" id="haftanin-sanatci"></p>
+          <p id="haftanin-not"></p>
+          <dl class="kunye" id="haftanin-kunye"></dl>
+          <a class="dugme" id="haftanin-baglanti" href="arsiv.html">Pikapta dinle</a>
+        </div>
       </article>
     </section>
 
     <section class="raflar" aria-labelledby="raflar-baslik">
-      <h2 id="raflar-baslik">Raflarda hangi yıllar var?</h2>
-      <p>Arşivdeki plakların on yıllara göre dağılımı. Bir on yıla tıklayınca arşiv o yıllara göre süzülmüş açılır.</p>
+      <h2 id="raflar-baslik">Hangi yıllar rafta?</h2>
+      <p>Bir on yıla tıklayınca arşiv yalnızca o yılların plaklarıyla açılır.</p>
       <ul class="onyil-listesi" id="onyil-listesi"></ul>
     </section>
 
     <section class="kondisyon" aria-labelledby="kondisyon-baslik">
-      <h2 id="kondisyon-baslik">Kondisyon notları ne anlama geliyor?</h2>
-      <p>İkinci el plakları plakçıların ortak kullandığı derecelerle notluyoruz. Not, plağın kendisi içindir; kılıfın durumunu açıklamada ayrıca yazıyoruz.</p>
+      <h2 id="kondisyon-baslik">Kondisyon notları</h2>
+      <p>Plakları plakçıların ortak derecelerle notluyoruz. Not plağın kendisi içindir; kılıfın durumu açıklamada yazar.</p>
       <dl class="kondisyon-listesi">
         <div><dt>M-</dt><dd>Neredeyse yeni. Çalındığı belli değil.</dd></div>
-        <div><dt>VG+</dt><dd>Çok iyi. Işıkta ince izler görülebilir, dinlerken duyulmaz.</dd></div>
+        <div><dt>VG+</dt><dd>Çok iyi. Işıkta ince izler görülür, dinlerken duyulmaz.</dd></div>
         <div><dt>VG</dt><dd>İyi. Sessiz yerlerde hafif cızırtı duyulabilir.</dd></div>
         <div><dt>G+</dt><dd>Çok dinlenmiş. Cızırtı belirgin ama plak atlamadan çalar.</dd></div>
       </dl>

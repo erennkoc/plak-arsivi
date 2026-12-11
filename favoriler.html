@@ -8,17 +8,17 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Shrikhand&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema.js"></script>
   <script src="js/main.js" defer></script>
   <script src="js/favoriler.js" defer></script>
 </head>
-<body>
+<body class="sayfa-favoriler">
   <a class="atla" href="#icerik">İçeriğe geç</a>
   <header class="site-ust">
     <a class="marka" href="index.html">
-      <img src="img/logo.svg" alt="Bordo ve hardal etiketli siyah plak logosu" width="40" height="40">
+      <img src="img/logo.svg" alt="Turuncu etiketli siyah plak biçiminde Plak Arşivi logosu" width="44" height="44">
       <span>Plak Arşivi</span>
     </a>
     <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
@@ -29,23 +29,23 @@
         <li><a href="favoriler.html" aria-current="page">Favoriler</a></li>
         <li><a href="iletisim.html">Albüm öner</a></li>
       </ul>
-      <button class="tema-dugmesi" type="button" aria-pressed="false">Gece modu</button>
+      <button class="tema-dugmesi" type="button" aria-pressed="false">Gündüz modu</button>
     </nav>
   </header>
 
   <main id="icerik" class="favori-sayfa">
     <header class="sayfa-baslik">
       <h1>Favoriler</h1>
-      <p>Arşivde favorilere eklediğiniz plaklar. Liste bu tarayıcıda saklanır; dükkâna geldiğinizde raf numarasıyla bulabilirsiniz.</p>
+      <p>Favorilere eklediğiniz plaklar, bir plağın arka kapağı gibi A ve B yüzlerine dizildi. Liste bu tarayıcıda saklanır.</p>
     </header>
 
-    <section aria-labelledby="favori-baslik">
+    <section class="arka-kapak" aria-labelledby="favori-baslik">
       <h2 id="favori-baslik" class="gorsel-gizli">Favori plaklar</h2>
       <div class="durum" id="favori-durum" role="status"></div>
-      <ol class="favori-listesi" id="favori-listesi"></ol>
+      <div class="yuzler" id="favori-listesi"></div>
       <div class="favori-ozet" id="favori-ozet" hidden>
         <p id="favori-toplam"></p>
-        <button type="button" class="dugme dugme-ikincil" id="favorileri-temizle">Listeyi temizle</button>
+        <button type="button" class="dugme dugme-cizgi" id="favorileri-temizle">Listeyi temizle</button>
       </div>
     </section>
   </main>

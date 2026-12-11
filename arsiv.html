@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arşiv | Plak Arşivi</title>
-  <meta name="description" content="Plak arşivinde albüm ya da sanatçı arayın, türe ve on yıla göre süzün.">
+  <meta name="description" content="Plak kasasını karıştırın, albüm ya da sanatçı arayın, türe ve on yıla göre süzün.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Shrikhand&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/tema.js"></script>
   <script src="js/main.js" defer></script>
   <script src="js/arsiv.js" defer></script>
 </head>
-<body>
+<body class="sayfa-arsiv">
   <a class="atla" href="#icerik">İçeriğe geç</a>
   <header class="site-ust">
     <a class="marka" href="index.html">
-      <img src="img/logo.svg" alt="Bordo ve hardal etiketli siyah plak logosu" width="40" height="40">
+      <img src="img/logo.svg" alt="Turuncu etiketli siyah plak biçiminde Plak Arşivi logosu" width="44" height="44">
       <span>Plak Arşivi</span>
     </a>
     <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
@@ -29,15 +29,30 @@
         <li><a href="favoriler.html">Favoriler</a></li>
         <li><a href="iletisim.html">Albüm öner</a></li>
       </ul>
-      <button class="tema-dugmesi" type="button" aria-pressed="false">Gece modu</button>
+      <button class="tema-dugmesi" type="button" aria-pressed="false">Gündüz modu</button>
     </nav>
   </header>
 
   <main id="icerik" class="arsiv-sayfa">
     <header class="sayfa-baslik">
       <h1>Arşiv</h1>
-      <p>Albüm ya da sanatçı adıyla arayın, türe ve on yıla göre süzün. Favorilere eklediğiniz plaklar bu tarayıcıda saklanır.</p>
+      <p>Kasadaki plakların üzerinden geçin, birini seçince pikaba konur. Albüm ya da sanatçı adıyla arayabilir, türe ve on yıla göre süzebilirsiniz.</p>
     </header>
+
+    <section class="pikap-panel" id="pikap-panel" aria-labelledby="secili-ad" aria-live="polite" hidden>
+      <div class="pikap-gorsel" aria-hidden="true">
+        <img class="pikap-kapak" id="secili-kapak" src="img/kapaklar/erkin-koray-1973.svg" alt="" width="300" height="300">
+        <div class="plak donuyor" id="secili-plak"><span class="plak-merkez" id="secili-etiket"></span></div>
+      </div>
+      <article class="pikap-bilgi">
+        <p class="pikap-ust">Şimdi pikapta</p>
+        <h2 id="secili-ad">Albüm</h2>
+        <p class="secili-sanatci" id="secili-sanatci"></p>
+        <dl class="kunye" id="secili-kunye"></dl>
+        <p id="secili-not"></p>
+        <button type="button" class="dugme favori-dugmesi" id="secili-favori" aria-pressed="false">Favorilere ekle</button>
+      </article>
+    </section>
 
     <form class="suzgec" id="suzgec-formu" role="search" aria-label="Arşivi süz">
       <div class="alan alan-arama">
@@ -69,7 +84,7 @@
 
     <p class="sonuc-sayisi" id="sonuc-sayisi" aria-live="polite"></p>
     <div class="durum" id="arsiv-durum" role="status"></div>
-    <ul class="plak-izgara" id="plak-izgara"></ul>
+    <ul class="kasa" id="plak-izgara" aria-label="Plak kasası"></ul>
   </main>
 
   <footer class="site-alt">
