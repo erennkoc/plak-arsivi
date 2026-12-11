@@ -3,9 +3,9 @@
    ========================================================= */
 
 const plak = document.getElementById("plak");
-const plakEtiketi = document.getElementById("plak-etiket");
+const etiketMetni = document.getElementById("etiket-metni");
 const plakDugmesi = document.getElementById("plak-dugmesi");
-const pikapKapak = document.getElementById("pikap-kapak");
+const haftaninKapak = document.getElementById("haftanin-kapak");
 const haftaninDurum = document.getElementById("haftanin-durum");
 const haftaninAlbum = document.getElementById("haftanin-album");
 const onyilListesi = document.getElementById("onyil-listesi");
@@ -54,9 +54,10 @@ function haftaninAlbumunuGoster(album) {
     kunye.append(kutu);
   });
 
-  pikapKapak.src = kapakYolu(album);
-  pikapKapak.alt = kapakAltMetni(album);
-  plakEtiketi.textContent = album.sanatci;
+  haftaninKapak.src = kapakYolu(album);
+  haftaninKapak.alt = kapakAltMetni(album);
+  // Plağın etiketindeki dairesel yazı (SVG textPath) haftanın albümünü gösterir.
+  etiketMetni.textContent = `${album.album} · ${album.sanatci} · ${album.yil} · Plak Arşivi · `;
   haftaninAlbum.hidden = false;
 }
 
@@ -83,7 +84,7 @@ function onyillariGoster(albumler) {
       sayi.className = "ayirac-sayi";
       sayi.textContent = adet;
       const metin = document.createElement("span");
-      metin.textContent = "plak rafta";
+      metin.textContent = "plak kasada";
       baglanti.append(sayi, metin);
       satir.append(baglanti);
       onyilListesi.append(satir);
