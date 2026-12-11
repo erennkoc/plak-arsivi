@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plak Arşivi: ikinci el plak dükkânı kataloğu</title>
-  <meta name="description" content="İkinci el Türkçe rock ve Anadolu pop plaklarının kondisyon ve fiyat bilgisiyle arşivi.">
+  <meta name="description" content="İkinci el Türkçe rock ve Anadolu pop plaklarının durum ve fiyat bilgisiyle arşivi.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,29 +33,23 @@
     </nav>
   </header>
 
+  <aside class="serit" aria-labelledby="serit-baslik">
+    <h2 id="serit-baslik" class="gorsel-gizli">Kasaya yeni girenler</h2>
+    <div class="serit-ic" id="serit"></div>
+  </aside>
+
   <main id="icerik">
     <section class="vitrin" aria-labelledby="vitrin-baslik">
       <div class="vitrin-metin">
         <h1 id="vitrin-baslik">Kasayı karıştır.</h1>
-        <p class="giris">Anadolu rock'tan iki binlerin rock'ına, dükkândaki ikinci el plakların hepsi burada. Kondisyonu, fiyatı ve raf numarasıyla.</p>
+        <p class="giris">Anadolu rock'tan iki binlerin rock'ına, dükkândaki ikinci el plakların hepsi burada. Her plağın durumu, fiyatı ve raf numarasıyla.</p>
         <div class="vitrin-eylem">
           <a class="dugme" href="arsiv.html">Arşive gir</a>
           <button type="button" class="dugme dugme-cizgi" id="plak-dugmesi" aria-pressed="true">Plağı durdur</button>
         </div>
       </div>
 
-      <div class="vitrin-pikap" aria-hidden="true">
-        <div class="plak buyuk-plak donuyor" id="plak">
-          <svg class="plak-etiket" viewBox="0 0 200 200">
-            <defs>
-              <path id="etiket-yolu" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/>
-            </defs>
-            <circle cx="100" cy="100" r="96" class="etiket-zemin"/>
-            <text class="etiket-yazi"><textPath href="#etiket-yolu" id="etiket-metni">Plak Arşivi · 33⅓ devir · Haftanın albümü · </textPath></text>
-            <circle cx="100" cy="100" r="6" class="etiket-delik"/>
-          </svg>
-        </div>
-      </div>
+      <div class="yelpaze" id="yelpaze" aria-label="Kasadan üç plak"></div>
     </section>
 
     <section class="haftanin" aria-labelledby="haftanin-baslik">
@@ -73,21 +67,27 @@
       </article>
     </section>
 
+    <section class="turler" aria-labelledby="turler-baslik">
+      <h2 id="turler-baslik">Türlere göz at</h2>
+      <p>Her tür bir plak etiketi. Birine tıklayınca arşiv o türle açılır.</p>
+      <ul class="etiket-listesi" id="etiket-listesi"></ul>
+    </section>
+
     <section class="raflar" aria-labelledby="raflar-baslik">
-      <h2 id="raflar-baslik">Hangi yıllar rafta?</h2>
+      <h2 id="raflar-baslik">Hangi yıllar kasada?</h2>
       <p>Bir on yıla tıklayınca arşiv yalnızca o yılların plaklarıyla açılır.</p>
       <ul class="onyil-listesi" id="onyil-listesi"></ul>
     </section>
 
-    <section class="kondisyon" aria-labelledby="kondisyon-baslik">
-      <h2 id="kondisyon-baslik">Kondisyon notları</h2>
-      <p>Plakları plakçıların ortak derecelerle notluyoruz. Not plağın kendisi içindir; kılıfın durumu açıklamada yazar.</p>
-      <dl class="kondisyon-listesi">
-        <div><dt>M-</dt><dd>Neredeyse yeni. Çalındığı belli değil.</dd></div>
-        <div><dt>VG+</dt><dd>Çok iyi. Işıkta ince izler görülür, dinlerken duyulmaz.</dd></div>
-        <div><dt>VG</dt><dd>İyi. Sessiz yerlerde hafif cızırtı duyulabilir.</dd></div>
-        <div><dt>G+</dt><dd>Çok dinlenmiş. Cızırtı belirgin ama plak atlamadan çalar.</dd></div>
-      </dl>
+    <section class="durum-olcegi" aria-labelledby="olcek-baslik">
+      <h2 id="olcek-baslik">Plakların durumunu nasıl puanlıyoruz?</h2>
+      <p>Her plağa dört üzerinden basit bir puan veriyoruz. Puan plağın kendisi içindir; kılıfın durumu açıklamada yazar.</p>
+      <ul class="olcek-listesi">
+        <li><span class="puan" aria-hidden="true">●●●●</span> <strong>Yeni gibi.</strong> Çalındığı belli değil.</li>
+        <li><span class="puan" aria-hidden="true">●●●○</span> <strong>Çok iyi.</strong> Dinlerken iz duyulmaz.</li>
+        <li><span class="puan" aria-hidden="true">●●○○</span> <strong>İyi.</strong> Sessiz yerlerde hafif cızırtı olabilir.</li>
+        <li><span class="puan" aria-hidden="true">●○○○</span> <strong>Yıpranmış.</strong> Cızırtılı ama atlamadan çalar.</li>
+      </ul>
     </section>
   </main>
 

@@ -408,33 +408,148 @@ main {
   margin-top: 1.75rem;
 }
 
-.vitrin-pikap {
-  width: min(92vw, 40rem);
-  margin: 2.5rem auto 0;
+/* Kasaya yeni girenler şeridi: sürekli kayan bant */
+.serit {
+  overflow: hidden;
+  background: var(--sari);
+  color: var(--vinil);
+  border-block: 2px solid var(--vinil);
 }
 
-.plak-etiket {
-  position: absolute;
-  inset: 31%;
-  width: 38%;
-  height: 38%;
+.serit-ic {
+  display: flex;
+  width: max-content;
+  animation: serit-kay 45s linear infinite;
 }
 
-.etiket-zemin {
-  fill: var(--turuncu);
+.serit:hover .serit-ic {
+  animation-play-state: paused;
 }
 
-.etiket-yazi {
-  fill: var(--vinil);
-  font-family: var(--yazi-govde);
-  font-size: 15px;
-  font-weight: 700;
+.serit-satir {
+  display: flex;
+  max-width: none;
+  margin: 0;
+}
+
+.serit-parca {
+  padding: 0.55rem 1.5rem;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+.serit-parca::after {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: 3rem;
+  border-radius: 50%;
+  background: var(--turuncu);
+  vertical-align: 0.1em;
+}
+
+.serit-parca strong {
   font-stretch: 125%;
-  letter-spacing: 0.06em;
+  margin-right: 0.35rem;
 }
 
-.etiket-delik {
-  fill: var(--zemin);
+@keyframes serit-kay {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Yelpaze: üst üste duran üç kılıf, plakları dışarı taşmış */
+.yelpaze {
+  position: relative;
+  width: min(100%, 34rem);
+  aspect-ratio: 1.15;
+  margin: 3rem auto 1rem;
+}
+
+.yelpaze-kilif {
+  position: absolute;
+  left: 8%;
+  top: 14%;
+  width: 56%;
+  text-decoration: none;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.yelpaze-kilif img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1;
+  box-shadow: var(--golge);
+}
+
+.yelpaze-plak {
+  position: absolute;
+  z-index: 1;
+  top: 4%;
+  left: 30%;
+  width: 92%;
+  transition: left 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.yelpaze-yazi {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.75rem);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--yazi);
+  background: var(--vinil);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--gecis);
+}
+
+.yelpaze-1 {
+  transform: rotate(-14deg) translate(-12%, 4%);
+}
+
+.yelpaze-2 {
+  transform: rotate(-5deg) translate(4%, -6%);
+}
+
+.yelpaze-3 {
+  transform: rotate(6deg) translate(18%, 6%);
+}
+
+.yelpaze-3 .yelpaze-plak {
+  left: 48%;
+}
+
+.yelpaze:hover .yelpaze-1 {
+  transform: rotate(-20deg) translate(-24%, 6%);
+}
+
+.yelpaze:hover .yelpaze-2 {
+  transform: rotate(-6deg) translate(0, -12%);
+}
+
+.yelpaze-kilif:hover,
+.yelpaze-kilif:focus-visible {
+  z-index: 5;
+}
+
+.yelpaze-kilif:hover .yelpaze-yazi,
+.yelpaze-kilif:focus-visible .yelpaze-yazi {
+  opacity: 1;
+}
+
+.yelpaze-kilif:focus-visible {
+  outline: none;
+}
+
+.yelpaze-kilif:focus-visible img {
+  outline: 3px solid var(--sari);
+  outline-offset: 4px;
 }
 
 /* Haftanın albümü: tam genişlikte turuncu bant */
@@ -572,34 +687,108 @@ main {
   line-height: 1;
 }
 
-.kondisyon {
+/* Tür etiketleri: 45'lik plakların ortasındaki yuvarlak kâğıt etiket */
+.turler {
+  padding: 4.5rem 0 0;
+}
+
+.etiket-listesi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiket-plak {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 18%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--zemin) 0 4%, transparent 4.5%),
+    radial-gradient(circle, transparent 0 62%, rgba(0, 0, 0, 0.18) 62.5% 63.5%, transparent 64%),
+    var(--etiket-renk, var(--turuncu));
+  color: var(--vinil);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 0 0 10px var(--vinil), var(--golge);
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.etiket-plak:hover,
+.etiket-plak:focus-visible {
+  color: var(--vinil);
+  transform: rotate(-20deg) scale(1.04);
+}
+
+.etiket-ad {
+  font-family: var(--yazi-baslik);
+  font-size: clamp(1rem, 3.2vw, 1.45rem);
+  line-height: 1.05;
+  position: absolute;
+  bottom: 56%;
+  left: 14%;
+  right: 14%;
+}
+
+.etiket-sayi {
+  position: absolute;
+  top: 58%;
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-stretch: 125%;
+}
+
+.etiket-listesi li:nth-child(4n + 2) .etiket-plak {
+  --etiket-renk: var(--pembe);
+}
+
+.etiket-listesi li:nth-child(4n + 3) .etiket-plak {
+  --etiket-renk: var(--sari);
+}
+
+.etiket-listesi li:nth-child(4n + 4) .etiket-plak {
+  --etiket-renk: var(--kagit);
+}
+
+/* Basit durum puanı: ●●●○ */
+.puan {
+  color: var(--turuncu);
+  letter-spacing: 0.12em;
+  font-size: 1.05em;
+}
+
+.haftanin .puan {
+  color: var(--vinil);
+}
+
+.durum-olcegi {
   padding: 3rem 0 0;
 }
 
-.kondisyon-listesi {
+.olcek-listesi {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem 2.5rem;
-  margin: 2rem 0 0;
+  gap: 0.75rem 2.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.kondisyon-listesi div {
-  display: flex;
-  align-items: baseline;
-  gap: 1.25rem;
-  padding-top: 1rem;
+.olcek-listesi li {
+  padding-top: 0.75rem;
   border-top: 2px solid var(--cizgi);
 }
 
-.kondisyon-listesi dt {
-  flex: 0 0 4.5rem;
-  font-family: var(--yazi-baslik);
-  font-size: 2rem;
-  color: var(--turuncu);
-}
-
-.kondisyon-listesi dd {
-  margin: 0;
+.olcek-listesi .puan {
+  display: inline-block;
+  min-width: 5.5rem;
 }
 
 /* 5. Arşiv */
@@ -1202,8 +1391,13 @@ input[type="checkbox"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .kondisyon-listesi {
+  .olcek-listesi {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .etiket-listesi {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem;
   }
 
   .suzgec {
@@ -1238,18 +1432,22 @@ input[type="checkbox"] {
 }
 
 @media (min-width: 1024px) {
-  .vitrin-pikap {
-    position: absolute;
-    z-index: 1;
-    right: -14rem;
-    top: 50%;
-    width: 44rem;
+  .vitrin {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .yelpaze {
     margin: 0;
-    transform: translateY(-50%);
   }
 
   .vitrin h1 {
     max-width: 5ch;
+  }
+
+  .etiket-listesi {
+    grid-template-columns: repeat(4, minmax(0, 12rem));
+    justify-content: space-between;
   }
 
   .haftanin-album {

@@ -1,31 +1,96 @@
 /* =========================================================
-   Ana sayfa: dönen plak, haftanın albümü ve on yıllara göre raflar.
+   Ana sayfa: "yeni gelenler" şeridi, yelpaze gibi açılan kılıflar,
+   haftanın albümü, tür etiketleri ve on yıllara göre raflar.
+   Hepsi data.json'dan createElement ile oluşturulur.
    ========================================================= */
 
-const plak = document.getElementById("plak");
-const etiketMetni = document.getElementById("etiket-metni");
+const serit = document.getElementById("serit");
+const yelpaze = document.getElementById("yelpaze");
 const plakDugmesi = document.getElementById("plak-dugmesi");
 const haftaninKapak = document.getElementById("haftanin-kapak");
 const haftaninDurum = document.getElementById("haftanin-durum");
 const haftaninAlbum = document.getElementById("haftanin-album");
+const etiketListesi = document.getElementById("etiket-listesi");
 const onyilListesi = document.getElementById("onyil-listesi");
 
-/* ---------- Plağı çal / durdur ---------- */
+const hareketAzaltilmis = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let plakDonuyor = !hareketAzaltilmis;
+
+/* ---------- Kasaya yeni girenler şeridi ---------- */
+
+function seridiDoldur(albumler) {
+  // En yeni raf girişleri gibi görünsün diye listeyi ters sırada kullanıyoruz.
+  const parcalar = [...albumler].reverse().slice(0, 8);
+  const satirOlustur = (gizli) => {
+    const satir = document.createElement("p");
+    satir.className = "serit-satir";
+    if (gizli) {
+      satir.setAttribute("aria-hidden", "true");
+    }
+    parcalar.forEach((album) => {
+      const parca = document.createElement("span");
+      parca.className = "serit-parca";
+      const ad = document.createElement("strong");
+      ad.textContent = album.album;
+      parca.append(ad, document.createTextNode(` ${album.sanatci}, ${fiyatBicimle(album.fiyat)}`));
+      satir.append(parca);
+    });
+    return satir;
+  };
+  // Kesintisiz kayması için aynı satır iki kez eklenir; ikincisi ekran okuyuculardan gizlenir.
+  serit.replaceChildren(satirOlustur(false), satirOlustur(true));
+}
+
+/* ---------- Yelpaze: üç kılıf, öndekinin plağı dönüyor ---------- */
+
+function yelpazeyiDoldur(albumler, onAlbum) {
+  const digerleri = albumler.filter((a) => a.id !== onAlbum.id);
+  const secilenler = [digerleri[3], digerleri[10], onAlbum].filter(Boolean);
+
+  yelpaze.replaceChildren();
+  secilenler.forEach((album, sira) => {
+    const kart = document.createElement("a");
+    kart.className = `yelpaze-kilif yelpaze-${sira + 1}`;
+    kart.href = `arsiv.html#${album.id}`;
+
+    const plak = document.createElement("span");
+    plak.className = "plak yelpaze-plak";
+    plak.setAttribute("aria-hidden", "true");
+    const merkez = document.createElement("span");
+    merkez.className = "plak-merkez";
+    plak.append(merkez);
+
+    const kapak = document.createElement("img");
+    kapak.src = kapakYolu(album);
+    kapak.alt = kapakAltMetni(album);
+    kapak.width = 300;
+    kapak.height = 300;
+
+    const yazi = document.createElement("span");
+    yazi.className = "yelpaze-yazi";
+    yazi.textContent = `${album.album}, ${album.sanatci}`;
+
+    kart.append(plak, kapak, yazi);
+    yelpaze.append(kart);
+  });
+  plakDurumunuAyarla(plakDonuyor);
+}
+
+/* ---------- Plağı çevir / durdur (classList) ---------- */
 
 function plakDurumunuAyarla(donuyor) {
-  plak.classList.toggle("donuyor", donuyor);
+  plakDonuyor = donuyor;
+  const onPlak = yelpaze.querySelector(".yelpaze-3 .plak");
+  if (onPlak) {
+    onPlak.classList.toggle("donuyor", donuyor);
+  }
   plakDugmesi.setAttribute("aria-pressed", String(donuyor));
   plakDugmesi.textContent = donuyor ? "Plağı durdur" : "Plağı çevir";
 }
 
 plakDugmesi.addEventListener("click", () => {
-  plakDurumunuAyarla(!plak.classList.contains("donuyor"));
+  plakDurumunuAyarla(!plakDonuyor);
 });
-
-// Hareket azaltma tercihi olan kullanıcıda plak durgun başlar.
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  plakDurumunuAyarla(false);
-}
 
 /* ---------- Haftanın albümü ---------- */
 
@@ -40,7 +105,7 @@ function haftaninAlbumunuGoster(album) {
   const satirlar = [
     ["Yıl", album.yil],
     ["Tür", album.tur],
-    ["Kondisyon", album.kondisyon],
+    ["Durum", durumOgesi(album.durum)],
     ["Fiyat", fiyatBicimle(album.fiyat)],
     ["Raf", album.raf],
   ];
@@ -49,16 +114,40 @@ function haftaninAlbumunuGoster(album) {
     const dt = document.createElement("dt");
     dt.textContent = etiket;
     const dd = document.createElement("dd");
-    dd.textContent = deger;
+    dd.append(deger);
     kutu.append(dt, dd);
     kunye.append(kutu);
   });
 
   haftaninKapak.src = kapakYolu(album);
   haftaninKapak.alt = kapakAltMetni(album);
-  // Plağın etiketindeki dairesel yazı (SVG textPath) haftanın albümünü gösterir.
-  etiketMetni.textContent = `${album.album} · ${album.sanatci} · ${album.yil} · Plak Arşivi · `;
   haftaninAlbum.hidden = false;
+}
+
+/* ---------- Tür etiketleri: her tür bir 45'lik plak etiketi ---------- */
+
+function turleriGoster(albumler) {
+  const sayac = new Map();
+  albumler.forEach((album) => sayac.set(album.tur, (sayac.get(album.tur) || 0) + 1));
+
+  etiketListesi.replaceChildren();
+  [...sayac.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr"))
+    .forEach(([tur, adet]) => {
+      const satir = document.createElement("li");
+      const baglanti = document.createElement("a");
+      baglanti.className = "etiket-plak";
+      baglanti.href = `arsiv.html?tur=${encodeURIComponent(tur)}`;
+      const ad = document.createElement("span");
+      ad.className = "etiket-ad";
+      ad.textContent = tur;
+      const sayi = document.createElement("span");
+      sayi.className = "etiket-sayi";
+      sayi.textContent = `${adet} plak`;
+      baglanti.append(ad, sayi);
+      satir.append(baglanti);
+      etiketListesi.append(satir);
+    });
 }
 
 /* ---------- On yıllara göre raf ayıraçları ---------- */
@@ -100,7 +189,10 @@ async function anaSayfayiYukle() {
     const veri = await arsiviGetir();
     durumGoster(haftaninDurum, null);
     const secilen = veri.albumler.find((a) => a.id === veri.haftaninAlbumu) || veri.albumler[0];
+    seridiDoldur(veri.albumler);
+    yelpazeyiDoldur(veri.albumler, secilen);
     haftaninAlbumunuGoster(secilen);
+    turleriGoster(veri.albumler);
     onyillariGoster(veri.albumler);
   } catch (hata) {
     durumGoster(haftaninDurum, "hata", `Arşiv yüklenemedi: ${hata.message}.`, anaSayfayiYukle);
