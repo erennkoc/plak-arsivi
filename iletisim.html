@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Albüm öner | Plak Arşivi</title>
+  <meta name="description" content="Rafta olmayan bir plağı bize önerin.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/form.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="site-ust">
+    <a class="marka" href="index.html">
+      <img src="img/logo.svg" alt="Bordo ve hardal etiketli siyah plak logosu" width="40" height="40">
+      <span>Plak Arşivi</span>
+    </a>
+    <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+    <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+      <ul>
+        <li><a href="index.html">Ana sayfa</a></li>
+        <li><a href="arsiv.html">Arşiv</a></li>
+        <li><a href="favoriler.html">Favoriler</a></li>
+        <li><a href="iletisim.html" aria-current="page">Albüm öner</a></li>
+      </ul>
+      <button class="tema-dugmesi" type="button" aria-pressed="false">Gece modu</button>
+    </nav>
+  </header>
+
+  <main id="icerik" class="form-sayfa">
+    <header class="sayfa-baslik">
+      <h1>Albüm öner</h1>
+      <p>Aradığınız bir plak rafta yoksa yazın, plak fuarlarında sizin için arayalım. Yazdıklarınız siz yazarken taslak olarak saklanır.</p>
+    </header>
+
+    <div class="form-duzen">
+      <section aria-labelledby="form-baslik">
+        <h2 id="form-baslik" class="gorsel-gizli">Öneri formu</h2>
+        <form id="oneri-formu" class="oneri-formu" novalidate>
+          <div class="alan">
+            <label for="ad">Adınız</label>
+            <input type="text" id="ad" name="ad" required minlength="2" maxlength="60" autocomplete="name" aria-describedby="ad-hata">
+            <p class="alan-hata" id="ad-hata"></p>
+          </div>
+          <div class="alan">
+            <label for="eposta">E-posta adresiniz</label>
+            <input type="email" id="eposta" name="eposta" required autocomplete="email" aria-describedby="eposta-hata">
+            <p class="alan-hata" id="eposta-hata"></p>
+          </div>
+          <div class="alan-ikili">
+            <div class="alan">
+              <label for="sanatci">Sanatçı</label>
+              <input type="text" id="sanatci" name="sanatci" required minlength="2" maxlength="60" aria-describedby="sanatci-hata">
+              <p class="alan-hata" id="sanatci-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="album">Albüm</label>
+              <input type="text" id="album" name="album" required minlength="1" maxlength="80" aria-describedby="album-hata">
+              <p class="alan-hata" id="album-hata"></p>
+            </div>
+          </div>
+          <div class="alan-ikili">
+            <div class="alan">
+              <label for="yil">Çıkış yılı (isteğe bağlı)</label>
+              <input type="number" id="yil" name="yil" min="1948" max="2026" step="1" inputmode="numeric" aria-describedby="yil-hata">
+              <p class="alan-hata" id="yil-hata"></p>
+            </div>
+            <div class="alan">
+              <label for="kondisyon-sec">En az kondisyon</label>
+              <select id="kondisyon-sec" name="kondisyon" required aria-describedby="kondisyon-sec-hata">
+                <option value="">Seçin</option>
+                <option value="M-">M- (neredeyse yeni)</option>
+                <option value="VG+">VG+ (çok iyi)</option>
+                <option value="VG">VG (iyi)</option>
+                <option value="G+">G+ (fark etmez)</option>
+              </select>
+              <p class="alan-hata" id="kondisyon-sec-hata"></p>
+            </div>
+          </div>
+          <div class="alan">
+            <label for="mesaj">Notunuz</label>
+            <textarea id="mesaj" name="mesaj" rows="5" required minlength="20" maxlength="600" aria-describedby="mesaj-sayac mesaj-hata"></textarea>
+            <p class="alan-ipucu" id="mesaj-sayac">En az 20 karakter.</p>
+            <p class="alan-hata" id="mesaj-hata"></p>
+          </div>
+          <div class="alan alan-onay">
+            <input type="checkbox" id="onay" name="onay" required aria-describedby="onay-hata">
+            <label for="onay">Plak bulunduğunda bu e-posta adresinden bana ulaşılabilir.</label>
+            <p class="alan-hata" id="onay-hata"></p>
+          </div>
+          <div class="form-eylem">
+            <button type="submit" class="dugme">Öneriyi gönder</button>
+            <p class="taslak-durum" id="taslak-durum" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="basari" id="basari" tabindex="-1" role="status" hidden>
+          <h2>Öneriniz alındı</h2>
+          <p id="basari-metin"></p>
+          <button type="button" class="dugme dugme-ikincil" id="yeni-oneri">Yeni öneri yaz</button>
+        </div>
+      </section>
+
+      <aside class="form-yan" aria-labelledby="yan-baslik">
+        <h2 id="yan-baslik">Gönderdiğiniz öneriler</h2>
+        <ul class="onceki-oneriler" id="onceki-oneriler"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-alt">
+    <div class="alt-icerik">
+      <p class="alt-marka">Plak Arşivi</p>
+      <p>Raflardaki ikinci el plakların çevrim içi kataloğu. Kapak görselleri temsilidir, albümlerin gerçek kapakları değildir.</p>
+      <p>CEN303 Web Mobil Programlama final projesi. Eren Koç, 231401015.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arşiv | Plak Arşivi</title>
+  <meta name="description" content="Plak arşivinde albüm ya da sanatçı arayın, türe ve on yıla göre süzün.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/arsiv.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+  <header class="site-ust">
+    <a class="marka" href="index.html">
+      <img src="img/logo.svg" alt="Bordo ve hardal etiketli siyah plak logosu" width="40" height="40">
+      <span>Plak Arşivi</span>
+    </a>
+    <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+    <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+      <ul>
+        <li><a href="index.html">Ana sayfa</a></li>
+        <li><a href="arsiv.html" aria-current="page">Arşiv</a></li>
+        <li><a href="favoriler.html">Favoriler</a></li>
+        <li><a href="iletisim.html">Albüm öner</a></li>
+      </ul>
+      <button class="tema-dugmesi" type="button" aria-pressed="false">Gece modu</button>
+    </nav>
+  </header>
+
+  <main id="icerik" class="arsiv-sayfa">
+    <header class="sayfa-baslik">
+      <h1>Arşiv</h1>
+      <p>Albüm ya da sanatçı adıyla arayın, türe ve on yıla göre süzün. Favorilere eklediğiniz plaklar bu tarayıcıda saklanır.</p>
+    </header>
+
+    <form class="suzgec" id="suzgec-formu" role="search" aria-label="Arşivi süz">
+      <div class="alan alan-arama">
+        <label for="arama">Ara</label>
+        <input type="search" id="arama" name="arama" placeholder="Albüm ya da sanatçı" autocomplete="off">
+      </div>
+      <div class="alan">
+        <label for="tur-sec">Tür</label>
+        <select id="tur-sec" name="tur">
+          <option value="">Tüm türler</option>
+        </select>
+      </div>
+      <div class="alan">
+        <label for="siralama">Sırala</label>
+        <select id="siralama" name="siralama">
+          <option value="yil-artan">Yıl (eskiden yeniye)</option>
+          <option value="yil-azalan">Yıl (yeniden eskiye)</option>
+          <option value="fiyat-artan">Fiyat (ucuzdan pahalıya)</option>
+          <option value="sanatci">Sanatçı adı</option>
+        </select>
+      </div>
+      <fieldset class="onyil-secici">
+        <legend>On yıl</legend>
+        <div class="onyil-dugmeleri" id="onyil-dugmeleri">
+          <button type="button" class="onyil-dugmesi" data-onyil="" aria-pressed="true">Tümü</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <p class="sonuc-sayisi" id="sonuc-sayisi" aria-live="polite"></p>
+    <div class="durum" id="arsiv-durum" role="status"></div>
+    <ul class="plak-izgara" id="plak-izgara"></ul>
+  </main>
+
+  <footer class="site-alt">
+    <div class="alt-icerik">
+      <p class="alt-marka">Plak Arşivi</p>
+      <p>Raflardaki ikinci el plakların çevrim içi kataloğu. Kapak görselleri temsilidir, albümlerin gerçek kapakları değildir.</p>
+      <p>CEN303 Web Mobil Programlama final projesi. Eren Koç, 231401015.</p>
+    </div>
+  </footer>
+</body>
+</html>
