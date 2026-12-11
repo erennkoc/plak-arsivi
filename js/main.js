@@ -1,6 +1,6 @@
 /* =========================================================
    Plak Arşivi — tüm sayfalarda ortak kod
-   Mobil menü, gece modu, veri okuma ve favori yardımcıları.
+   Mobil menü, gündüz/akşam modu, veri okuma ve favori yardımcıları.
    ========================================================= */
 
 const TEMA_ANAHTARI = "plak-tema";
@@ -107,21 +107,21 @@ function mobilMenuyuKur() {
   });
 }
 
-/* ---------- Gece modu (classList + localStorage) ---------- */
+/* ---------- Gündüz / akşam modu (classList + localStorage) ---------- */
 
-function geceModunuKur() {
+function temaDugmesiniKur() {
   const temaDugmesi = document.querySelector(".tema-dugmesi");
   const kok = document.documentElement;
 
   function dugmeyiGuncelle() {
-    const geceMi = kok.classList.contains("gece");
-    temaDugmesi.textContent = geceMi ? "Gündüz modu" : "Gece modu";
-    temaDugmesi.setAttribute("aria-pressed", String(geceMi));
+    const gunduzMu = kok.classList.contains("gunduz");
+    temaDugmesi.textContent = gunduzMu ? "Akşam modu" : "Gündüz modu";
+    temaDugmesi.setAttribute("aria-pressed", String(gunduzMu));
   }
 
   temaDugmesi.addEventListener("click", () => {
-    const geceMi = kok.classList.toggle("gece");
-    localStorage.setItem(TEMA_ANAHTARI, geceMi ? "gece" : "gunduz");
+    const gunduzMu = kok.classList.toggle("gunduz");
+    localStorage.setItem(TEMA_ANAHTARI, gunduzMu ? "gunduz" : "aksam");
     dugmeyiGuncelle();
   });
 
@@ -129,4 +129,4 @@ function geceModunuKur() {
 }
 
 mobilMenuyuKur();
-geceModunuKur();
+temaDugmesiniKur();

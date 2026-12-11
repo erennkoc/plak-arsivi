@@ -1,14 +1,12 @@
 /* Kayıtlı tema tercihini sayfa çizilmeden önce uygular.
-   <head> içinde defer olmadan yüklenir ki ekran bir an yanlış renkte görünmesin. */
+   <head> içinde defer olmadan yüklenir ki ekran bir an yanlış renkte görünmesin.
+   Varsayılan görünüm akşam (koyu yeşil); "gunduz" kaydı varsa gündüz modu açılır. */
 (function kayitliTemayiUygula() {
-  let tercih = null;
   try {
-    tercih = localStorage.getItem("plak-tema");
+    if (localStorage.getItem("plak-tema") === "gunduz") {
+      document.documentElement.classList.add("gunduz");
+    }
   } catch (hata) {
-    // localStorage kullanılamıyorsa sistem tercihine bakılır.
-  }
-  const sistemKaranlik = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  if (tercih === "gece" || (tercih === null && sistemKaranlik)) {
-    document.documentElement.classList.add("gece");
+    // localStorage kullanılamıyorsa varsayılan tema kalır.
   }
 })();
