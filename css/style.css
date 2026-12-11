@@ -429,6 +429,10 @@ main {
   margin: 0;
 }
 
+.haftanin-album .dugme {
+  justify-self: start;
+}
+
 .haftanin-sanatci {
   font-size: var(--olcek-2);
   font-weight: 600;
@@ -1011,7 +1015,7 @@ input[type="checkbox"] {
   }
 
   .onyil-listesi {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .plak-izgara {
