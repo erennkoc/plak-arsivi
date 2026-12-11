@@ -11,49 +11,68 @@ const temizleDugmesi = document.getElementById("favorileri-temizle");
 
 let arsivAlbumleri = [];
 
-function favoriSatiriOlustur(album) {
+/** Arka kapaktaki bir satır: sıra (A1, B2...), kapak, ad, fiyat ve "Çıkar" düğmesi. */
+function favoriSatiriOlustur(album, sira) {
   const satir = document.createElement("li");
   satir.className = "favori-satir";
   satir.dataset.id = album.id;
 
+  const siraNo = document.createElement("span");
+  siraNo.className = "favori-sira";
+  siraNo.textContent = sira;
+
   const gorsel = document.createElement("img");
   gorsel.src = kapakYolu(album);
   gorsel.alt = kapakAltMetni(album);
-  gorsel.width = 88;
-  gorsel.height = 88;
+  gorsel.width = 56;
+  gorsel.height = 56;
 
-  const baslik = document.createElement("h3");
+  const bilgi = document.createElement("div");
+  const baslik = document.createElement("h4");
   baslik.textContent = `${album.album}, ${album.sanatci}`;
-
-  const bilgi = document.createElement("p");
-  bilgi.textContent = `${album.yil}. Kondisyon ${album.kondisyon}. Raf ${album.raf}.`;
+  const ayrinti = document.createElement("p");
+  ayrinti.textContent = `${album.yil}. Kondisyon ${album.kondisyon}. Raf ${album.raf}.`;
+  bilgi.append(baslik, ayrinti);
 
   const eylem = document.createElement("div");
   eylem.className = "favori-eylem";
   const fiyat = document.createElement("span");
-  fiyat.className = "kart-fiyat";
+  fiyat.className = "favori-fiyat";
   fiyat.textContent = fiyatBicimle(album.fiyat);
   const kaldir = document.createElement("button");
   kaldir.type = "button";
   kaldir.className = "kucuk-dugme kaldir-dugmesi";
-  kaldir.textContent = "Kaldır";
-  kaldir.setAttribute("aria-label", `${album.album} albümünü favorilerden kaldır`);
+  kaldir.textContent = "Çıkar";
+  kaldir.setAttribute("aria-label", `${album.album} albümünü favorilerden çıkar`);
   eylem.append(fiyat, kaldir);
 
-  satir.append(gorsel, baslik, bilgi, eylem);
+  satir.append(siraNo, gorsel, bilgi, eylem);
   return satir;
 }
 
+/** Bir yüz (A ya da B): başlık + sıralı liste. */
+function yuzOlustur(harf, albumler) {
+  const yuz = document.createElement("section");
+  yuz.className = "yuz";
+  const baslik = document.createElement("h3");
+  baslik.textContent = `${harf} yüzü`;
+  const liste = document.createElement("ol");
+  albumler.forEach((album, i) => liste.append(favoriSatiriOlustur(album, `${harf}${i + 1}`)));
+  yuz.append(baslik, liste);
+  return yuz;
+}
+
 function bosListeOgesi() {
-  const satir = document.createElement("li");
+  const kutu = document.createElement("div");
+  kutu.className = "bos-favori";
   const metin = document.createElement("p");
-  metin.textContent = "Henüz favori plağınız yok. Arşivde beğendiğiniz plağın altındaki \"Favorilere ekle\" düğmesine basın.";
+  metin.textContent = "Arka kapak şimdilik boş. Arşivde bir plağı pikaba koyup \"Favorilere ekle\" düğmesine basın.";
   const baglanti = document.createElement("a");
   baglanti.className = "dugme";
   baglanti.href = "arsiv.html";
   baglanti.textContent = "Arşive git";
-  satir.append(metin, baglanti);
-  return satir;
+  kutu.append(metin, baglanti);
+  return kutu;
 }
 
 function favorileriGoster() {
@@ -67,7 +86,13 @@ function favorileriGoster() {
     return;
   }
 
-  secilenler.forEach((album) => favoriListesi.append(favoriSatiriOlustur(album)));
+  // Plaklar iki yüze bölünür: ilk yarısı A, kalanı B yüzü.
+  const yarisi = Math.ceil(secilenler.length / 2);
+  favoriListesi.append(yuzOlustur("A", secilenler.slice(0, yarisi)));
+  if (secilenler.length > 1) {
+    favoriListesi.append(yuzOlustur("B", secilenler.slice(yarisi)));
+  }
+
   const toplam = secilenler.reduce((tutar, album) => tutar + album.fiyat, 0);
   favoriToplam.textContent = `${secilenler.length} plak, toplam ${fiyatBicimle(toplam)}`;
   favoriOzet.hidden = false;
