@@ -148,4 +148,4 @@ Hazır şablon ya da başka bir projeden kod kopyalanmadı.
 
 `img/sanatcilar/` klasöründeki sanatçı fotoğraflarını internetten ben (Eren Koç) seçip indirdim; Claude yalnızca kırpıp boyutlandırdı. Bu fotoğrafların telif hakları sahiplerine aittir ve yalnızca bu ders projesinde eğitim amacıyla kullanılmıştır. Mor ve Ötesi için fotoğraf eklenmedi, onun yerine albüm kapağı gösterilir.
 
-Kapak görselleri gerçek albüm kapakları değildir; telif haklarına saygı için her albüme özel soyut desenler çizildi. Bu desenler, Higgsfield ile üretilen eskimiş bir plak kılıfı dokusuyla birleştirilip üzerine albüm adını taşıyan bir etiket eklenerek fotoğraf görünümlü kapaklara dönüştürüldü.
+Kapak görselleri gerçek albüm kapakları değildir; telif haklarına saygı için her albüme özel soyut desenler çizildi. Bu desenler, Higgsfield ile üretilen eskimiş bir plak kılıfı dokusuyla birleştirildi; ortasına sanatçının siyah beyaz fotoğrafı, altına albüm adını taşıyan bir etiket eklendi (Mor ve Ötesi'nde yalnızca desen var).

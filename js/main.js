@@ -39,7 +39,9 @@ function durumOgesi(puan) {
 
 /** Kapak görseli için anlamlı alt metin. */
 function kapakAltMetni(album) {
-  return `${album.sanatci}, ${album.album} (${album.yil}): eskimiş kılıf üzerinde soyut desen ve albüm adını taşıyan etiketle temsili kapak`;
+  return album.sanatciFoto
+    ? `${album.sanatci}, ${album.album} (${album.yil}): sanatçının siyah beyaz fotoğrafı ve albüm adı etiketiyle temsili kapak`
+    : `${album.sanatci}, ${album.album} (${album.yil}): soyut desen ve albüm adı etiketiyle temsili kapak`;
 }
 
 /** data.json dosyasını fetch ve async/await ile okur; sorun olursa hata fırlatır. */
