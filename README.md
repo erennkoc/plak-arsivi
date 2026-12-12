@@ -40,6 +40,7 @@ plak-arsivi/
 │   ├── favoriler.js       favoriler sayfası
 │   └── form.js            albüm öner formu
 └── img/
+    ├── logo-plak.webp     menüdeki dönen plak logosu (internetten alınan plak fotoğrafı)
     ├── logo.svg, favicon.svg
     ├── kapaklar/          albümler için temsili kapaklar (WebP)
     ├── fotograflar/       sayfalardaki dükkân fotoğrafları (yapay zekâ ile üretildi)
@@ -65,13 +66,13 @@ plak-arsivi/
 | Gereksinim | Nerede |
 | --- | --- |
 | Tek harici stil dosyası | `css/style.css` |
-| Flexbox | Üst menü `.site-ust`: `css/style.css`, 267. satır. Masaüstünde plak kasası da flex ile dizilir (1536. satırdaki medya sorgusu içinde) |
-| CSS Grid | Plak kasası (telefon/tablet) `.kasa`: 1094. satır. Pikap paneli `.pikap-panel`: 907. satır. Haftanın albümü `.haftanin-album`: 491. satır. Tür etiketleri `.etiket-listesi`: 725. satır |
-| En az iki kırılma noktalı medya sorgusu | Telefon varsayılan; tablet `@media (min-width: 640px)` 1445. satır; masaüstü `@media (min-width: 1024px)` 1536. satır |
-| Mobilde açılıp kapanan menü | `.ana-menu` 303 ve `.ana-menu.acik` 322. satır. JS: `js/main.js`, 98-103. satır |
+| Flexbox | Üst menü `.site-ust`: `css/style.css`, 267. satır. Masaüstünde plak kasası da flex ile dizilir (1543. satırdaki medya sorgusu içinde) |
+| CSS Grid | Plak kasası (telefon/tablet) `.kasa`: 1101. satır. Pikap paneli `.pikap-panel`: 912. satır. Haftanın albümü `.haftanin-album`: 496. satır. Tür etiketleri `.etiket-listesi`: 730. satır |
+| En az iki kırılma noktalı medya sorgusu | Telefon varsayılan; tablet `@media (min-width: 640px)` 1452. satır; masaüstü `@media (min-width: 1024px)` 1543. satır |
+| Mobilde açılıp kapanan menü | `.ana-menu` 308 ve `.ana-menu.acik` 327. satır. JS: `js/main.js`, 98-103. satır |
 | CSS değişkenleri (`:root`) | `:root`: 8. satır. Gündüz modu değişkenleri `:root.gunduz`: 38. satır |
-| Geçiş ve animasyon | Menü geçişi (`transition`) 319. satır. Plağın dönme animasyonu `@keyframes don` 244. satır, `.plak.donuyor` 262. satır. Kasadaki kılıfların 3B eğimi (`rotateY`) 1629. satır. Ana sayfadaki kayan şerit `@keyframes serit-kay` 455. satır |
-| `:hover` ve `:focus` durumları | `a:hover` 113. satır, `:focus-visible` 118. satır, `input:focus` 1037. satır |
+| Geçiş ve animasyon | Menü geçişi (`transition`) 324. satır. Plağın dönme animasyonu `@keyframes don` 244. satır, `.plak.donuyor` 262. satır. Kasadaki kılıfların 3B eğimi (`rotateY`) 1636. satır. Ana sayfadaki kayan şerit `@keyframes serit-kay` 460. satır |
+| `:hover` ve `:focus` durumları | `a:hover` 113. satır, `:focus-visible` 118. satır, `input:focus` 1044. satır |
 
 ### JavaScript: DOM ve olaylar
 
@@ -146,6 +147,6 @@ Bu projede yapay zekâ aracı olarak **Claude (Anthropic)** kullanıldı. Ödev 
 
 Hazır şablon ya da başka bir projeden kod kopyalanmadı.
 
-`img/sanatcilar/` klasöründeki sanatçı fotoğraflarını internetten ben (Eren Koç) seçip indirdim; Claude yalnızca kırpıp boyutlandırdı. Bu fotoğrafların telif hakları sahiplerine aittir ve yalnızca bu ders projesinde eğitim amacıyla kullanılmıştır. Mor ve Ötesi için fotoğraf eklenmedi, onun yerine albüm kapağı gösterilir.
+`img/sanatcilar/` klasöründeki sanatçı fotoğraflarını internetten ben (Eren Koç) seçip indirdim; Claude yalnızca kırpıp boyutlandırdı. Bu fotoğrafların telif hakları sahiplerine aittir ve yalnızca bu ders projesinde eğitim amacıyla kullanılmıştır. Menüdeki logo (`img/logo-plak.webp`) da internetten alınan bir plak fotoğrafından kesildi. Arşivde pikaptaki plağın etiketine de çalan sanatçının fotoğrafı basılır. Mor ve Ötesi için fotoğraf eklenmedi, onun yerine albüm kapağı gösterilir.
 
 Kapak görselleri gerçek albüm kapakları değildir; telif haklarına saygı için her albüme özel soyut desenler çizildi. Bu desenler, Higgsfield ile üretilen eskimiş bir plak kılıfı dokusuyla birleştirildi; ortasına sanatçının siyah beyaz fotoğrafı, altına albüm adını taşıyan bir etiket eklendi (Mor ve Ötesi'nde yalnızca desen var).

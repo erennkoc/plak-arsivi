@@ -85,6 +85,11 @@ function pikabaKoy(album) {
   sanatciFoto.alt = album.sanatciFoto ? `${album.sanatci} fotoğrafı` : "";
   document.getElementById("secili-not").textContent = album.not;
 
+  // Pikapta dönen plağın etiketine sanatçının fotoğrafı basılır.
+  const etiket = document.getElementById("secili-etiket");
+  etiket.style.backgroundImage = album.sanatciFoto ? `url("${album.sanatciFoto}")` : "";
+  etiket.classList.toggle("foto-etiket", Boolean(album.sanatciFoto));
+
   const kunye = document.getElementById("secili-kunye");
   kunye.replaceChildren();
   [
