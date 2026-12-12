@@ -79,6 +79,10 @@ function pikabaKoy(album) {
   seciliKapak.alt = kapakAltMetni(album);
   document.getElementById("secili-ad").textContent = album.album;
   document.getElementById("secili-sanatci").textContent = album.sanatci;
+  // Sanatçı fotoğrafı yoksa yerine albüm kapağı küçük olarak gösterilir.
+  const sanatciFoto = document.getElementById("secili-sanatci-foto");
+  sanatciFoto.src = album.sanatciFoto || kapakYolu(album);
+  sanatciFoto.alt = album.sanatciFoto ? `${album.sanatci} fotoğrafı` : "";
   document.getElementById("secili-not").textContent = album.not;
 
   const kunye = document.getElementById("secili-kunye");

@@ -11,7 +11,8 @@
       "durum": 3,
       "fiyat": 2400,
       "raf": "A-01",
-      "not": "İlk baskı. Kılıfın sırtında hafif solma var, plak çok temiz."
+      "not": "İlk baskı. Kılıfın sırtında hafif solma var, plak çok temiz.",
+      "sanatciFoto": "img/sanatcilar/erkin-koray.webp"
     },
     {
       "id": "elektronik-turkuler",
@@ -22,7 +23,8 @@
       "durum": 2,
       "fiyat": 1900,
       "raf": "A-02",
-      "not": "Birinci yüzde birkaç ince çizik var, çalarken duyulmuyor."
+      "not": "Birinci yüzde birkaç ince çizik var, çalarken duyulmuyor.",
+      "sanatciFoto": "img/sanatcilar/erkin-koray.webp"
     },
     {
       "id": "benimle-oynar-misin",
@@ -33,7 +35,8 @@
       "durum": 3,
       "fiyat": 1500,
       "raf": "B-04",
-      "not": "İç kılıf orijinal. Köşelerde küçük aşınma."
+      "not": "İç kılıf orijinal. Köşelerde küçük aşınma.",
+      "sanatciFoto": "img/sanatcilar/bulent-ortacgil.webp"
     },
     {
       "id": "baris-manco-2023",
@@ -44,7 +47,8 @@
       "durum": 2,
       "fiyat": 1650,
       "raf": "A-03",
-      "not": "Kılıfta eski sahibinin adı yazılı. Plak sorunsuz çalıyor."
+      "not": "Kılıfta eski sahibinin adı yazılı. Plak sorunsuz çalıyor.",
+      "sanatciFoto": "img/sanatcilar/baris-manco.webp"
     },
     {
       "id": "nem-kaldi",
@@ -55,7 +59,8 @@
       "durum": 1,
       "fiyat": 900,
       "raf": "A-05",
-      "not": "Çok dinlenmiş bir kopya; hafif cızırtı var ama atlama yok."
+      "not": "Çok dinlenmiş bir kopya; hafif cızırtı var ama atlama yok.",
+      "sanatciFoto": "img/sanatcilar/cem-karaca.webp"
     },
     {
       "id": "selda-1976",
@@ -66,7 +71,8 @@
       "durum": 3,
       "fiyat": 1700,
       "raf": "C-02",
-      "not": "Kılıf ve plak çok iyi durumda, raf aşınması yok denecek kadar az."
+      "not": "Kılıf ve plak çok iyi durumda, raf aşınması yok denecek kadar az.",
+      "sanatciFoto": "img/sanatcilar/selda-bagcan.webp"
     },
     {
       "id": "superstar",
@@ -77,7 +83,8 @@
       "durum": 4,
       "fiyat": 1350,
       "raf": "D-01",
-      "not": "Neredeyse hiç çalınmamış. Kılıf hâlâ parlak."
+      "not": "Neredeyse hiç çalınmamış. Kılıf hâlâ parlak.",
+      "sanatciFoto": "img/sanatcilar/ajda-pekkan.webp"
     },
     {
       "id": "sozum-meclisten-disari",
@@ -88,7 +95,8 @@
       "durum": 3,
       "fiyat": 1250,
       "raf": "A-04",
-      "not": "Plak temiz, kılıfın alt kenarında küçük yırtık var."
+      "not": "Plak temiz, kılıfın alt kenarında küçük yırtık var.",
+      "sanatciFoto": "img/sanatcilar/baris-manco.webp"
     },
     {
       "id": "zaman-zaman",
@@ -99,7 +107,8 @@
       "durum": 2,
       "fiyat": 1100,
       "raf": "B-05",
-      "not": "İkinci yüzün başında tek bir tık sesi var."
+      "not": "İkinci yüzün başında tek bir tık sesi var.",
+      "sanatciFoto": "img/sanatcilar/fikret-kizilok.webp"
     },
     {
       "id": "ele-gune-karsi",
@@ -110,7 +119,8 @@
       "durum": 3,
       "fiyat": 950,
       "raf": "D-03",
-      "not": "Temiz kopya. Plak hafifçe eğri ama düzgün çalıyor."
+      "not": "Temiz kopya. Plak hafifçe eğri ama düzgün çalıyor.",
+      "sanatciFoto": "img/sanatcilar/mfo.webp"
     },
     {
       "id": "uctu-uctu",
@@ -121,7 +131,8 @@
       "durum": 2,
       "fiyat": 850,
       "raf": "E-02",
-      "not": "Kılıfta bant izi var. Plak iyi durumda."
+      "not": "Kılıfta bant izi var. Plak iyi durumda.",
+      "sanatciFoto": "img/sanatcilar/bulutsuz-ozlem.webp"
     },
     {
       "id": "gulumse",
@@ -132,7 +143,8 @@
       "durum": 3,
       "fiyat": 1400,
       "raf": "D-05",
-      "not": "Söz kâğıdı eksiksiz. Kılıf köşelerinde hafif yumuşama."
+      "not": "Söz kâğıdı eksiksiz. Kılıf köşelerinde hafif yumuşama.",
+      "sanatciFoto": "img/sanatcilar/sezen-aksu.webp"
     },
     {
       "id": "kadin",
@@ -143,7 +155,8 @@
       "durum": 4,
       "fiyat": 1600,
       "raf": "E-04",
-      "not": "Sonradan yapılan plak baskısı, ambalajı yeni açıldı."
+      "not": "Sonradan yapılan plak baskısı, ambalajı yeni açıldı.",
+      "sanatciFoto": "img/sanatcilar/sebnem-ferah.webp"
     },
     {
       "id": "teoman-o",
@@ -154,7 +167,8 @@
       "durum": 3,
       "fiyat": 1200,
       "raf": "E-05",
-      "not": "Plak temiz, kılıfın ön yüzünde hafif çizgiler var."
+      "not": "Plak temiz, kılıfın ön yüzünde hafif çizgiler var.",
+      "sanatciFoto": "img/sanatcilar/teoman.webp"
     },
     {
       "id": "anatolia",
@@ -165,7 +179,8 @@
       "durum": 3,
       "fiyat": 1300,
       "raf": "F-01",
-      "not": "Çift plak. İkisi de temiz, iç kılıflar orijinal."
+      "not": "Çift plak. İkisi de temiz, iç kılıflar orijinal.",
+      "sanatciFoto": "img/sanatcilar/pentagram.webp"
     },
     {
       "id": "holigan",
@@ -176,7 +191,8 @@
       "durum": 2,
       "fiyat": 800,
       "raf": "F-03",
-      "not": "Kılıfta su lekesi var, plağa etki etmemiş."
+      "not": "Kılıfta su lekesi var, plağa etki etmemiş.",
+      "sanatciFoto": "img/sanatcilar/athena.webp"
     },
     {
       "id": "eski-koprunun-altinda",
@@ -187,7 +203,8 @@
       "durum": 4,
       "fiyat": 1550,
       "raf": "E-06",
-      "not": "Yeniden basım, yalnızca bir kez çalındı."
+      "not": "Yeniden basım, yalnızca bir kez çalındı.",
+      "sanatciFoto": "img/sanatcilar/duman.webp"
     },
     {
       "id": "manga-2004",
@@ -198,7 +215,8 @@
       "durum": 3,
       "fiyat": 1050,
       "raf": "F-04",
-      "not": "Plak baskısı. Kılıfın sırt yazısı net."
+      "not": "Plak baskısı. Kılıfın sırt yazısı net.",
+      "sanatciFoto": "img/sanatcilar/manga.webp"
     },
     {
       "id": "dunya-yalan-soyluyor",
@@ -209,7 +227,8 @@
       "durum": 2,
       "fiyat": 950,
       "raf": "E-08",
-      "not": "Plağın kenarında küçük bir çentik var, çalmayı etkilemiyor."
+      "not": "Plağın kenarında küçük bir çentik var, çalmayı etkilemiyor.",
+      "sanatciFoto": null
     }
   ]
 }

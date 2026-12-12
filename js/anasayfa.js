@@ -10,6 +10,7 @@ const haftaninDurum = document.getElementById("haftanin-durum");
 const haftaninAlbum = document.getElementById("haftanin-album");
 const etiketListesi = document.getElementById("etiket-listesi");
 const onyilListesi = document.getElementById("onyil-listesi");
+const sanatciListesi = document.getElementById("sanatci-listesi");
 
 /* ---------- Kasaya yeni girenler şeridi ---------- */
 
@@ -141,6 +142,46 @@ function onyillariGoster(albumler) {
     });
 }
 
+/* ---------- Kasadaki sanatçılar ---------- */
+
+function sanatcilariGoster(albumler) {
+  // Her sanatçı bir kez listelenir; plak sayısı ve ilk plağı tutulur.
+  const sanatcilar = new Map();
+  albumler.forEach((album) => {
+    if (!sanatcilar.has(album.sanatci)) {
+      sanatcilar.set(album.sanatci, { ilkPlak: album, adet: 0 });
+    }
+    sanatcilar.get(album.sanatci).adet += 1;
+  });
+
+  sanatciListesi.replaceChildren();
+  sanatcilar.forEach(({ ilkPlak, adet }, ad) => {
+    const satir = document.createElement("li");
+    const baglanti = document.createElement("a");
+    baglanti.className = "sanatci-kart";
+    baglanti.href = `arsiv.html#${ilkPlak.id}`;
+
+    // Fotoğrafı olmayan sanatçıda kutu boş kalmasın diye plak kapağı kullanılır.
+    const foto = document.createElement("img");
+    foto.src = ilkPlak.sanatciFoto || kapakYolu(ilkPlak);
+    foto.alt = ilkPlak.sanatciFoto ? `${ad} fotoğrafı` : kapakAltMetni(ilkPlak);
+    foto.width = 240;
+    foto.height = 240;
+    foto.loading = "lazy";
+
+    const isim = document.createElement("span");
+    isim.className = "sanatci-ad";
+    isim.textContent = ad;
+    const bilgi = document.createElement("span");
+    bilgi.className = "sanatci-bilgi";
+    bilgi.textContent = `${adet} plak · ${ilkPlak.yil}`;
+
+    baglanti.append(foto, isim, bilgi);
+    satir.append(baglanti);
+    sanatciListesi.append(satir);
+  });
+}
+
 /* ---------- Başlangıç ---------- */
 
 async function anaSayfayiYukle() {
@@ -153,6 +194,7 @@ async function anaSayfayiYukle() {
     seridiDoldur(veri.albumler);
     haftaninAlbumunuGoster(secilen);
     turleriGoster(veri.albumler);
+    sanatcilariGoster(veri.albumler);
     onyillariGoster(veri.albumler);
   } catch (hata) {
     durumGoster(haftaninDurum, "hata", `Arşiv yüklenemedi: ${hata.message}.`, anaSayfayiYukle);

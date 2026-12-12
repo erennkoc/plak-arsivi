@@ -639,6 +639,84 @@ main {
   line-height: 1;
 }
 
+/* Kasadaki sanatçılar: fotoğraf kartları */
+.sanatcilar {
+  padding: 4.5rem 0 0;
+}
+
+.sanatcilar > p {
+  color: var(--soluk);
+  margin-bottom: 2rem;
+}
+
+.sanatci-listesi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.sanatci-kart {
+  display: block;
+  padding: 0.6rem 0.6rem 0.9rem;
+  background: var(--kagit);
+  color: var(--koyu-yazi);
+  text-decoration: none;
+  box-shadow: var(--golge);
+  transition: transform var(--gecis);
+}
+
+.sanatci-listesi li:nth-child(odd) .sanatci-kart {
+  transform: rotate(-1.5deg);
+}
+
+.sanatci-listesi li:nth-child(even) .sanatci-kart {
+  transform: rotate(1.2deg);
+}
+
+.sanatci-listesi .sanatci-kart:hover,
+.sanatci-listesi .sanatci-kart:focus-visible {
+  color: var(--koyu-yazi);
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.sanatci-kart img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.05);
+}
+
+.sanatci-ad {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--yazi-baslik);
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+
+.sanatci-bilgi {
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.secili-sanatci {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sanatci-foto {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--pembe);
+}
+
 /* Tür etiketleri: 45'lik plakların ortasındaki yuvarlak kâğıt etiket */
 .turler {
   padding: 4.5rem 0 0;
@@ -1365,6 +1443,10 @@ input[type="checkbox"] {
 
 /* 9. Medya sorguları: telefon varsayılan, tablet 640px, masaüstü 1024px */
 @media (min-width: 640px) {
+  .sanatci-listesi {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .menu-dugmesi {
     display: none;
   }
@@ -1452,6 +1534,11 @@ input[type="checkbox"] {
 }
 
 @media (min-width: 1024px) {
+  .sanatci-listesi {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
   .dukkan {
     grid-template-columns: 1.4fr 1fr;
     align-items: center;
