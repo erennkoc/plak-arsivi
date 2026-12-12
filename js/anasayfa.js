@@ -1,20 +1,15 @@
 /* =========================================================
-   Ana sayfa: "yeni gelenler" şeridi, yelpaze gibi açılan kılıflar,
+   Ana sayfa: "yeni gelenler" şeridi,
    haftanın albümü, tür etiketleri ve on yıllara göre raflar.
    Hepsi data.json'dan createElement ile oluşturulur.
    ========================================================= */
 
 const serit = document.getElementById("serit");
-const yelpaze = document.getElementById("yelpaze");
-const plakDugmesi = document.getElementById("plak-dugmesi");
 const haftaninKapak = document.getElementById("haftanin-kapak");
 const haftaninDurum = document.getElementById("haftanin-durum");
 const haftaninAlbum = document.getElementById("haftanin-album");
 const etiketListesi = document.getElementById("etiket-listesi");
 const onyilListesi = document.getElementById("onyil-listesi");
-
-const hareketAzaltilmis = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let plakDonuyor = !hareketAzaltilmis;
 
 /* ---------- Kasaya yeni girenler şeridi ---------- */
 
@@ -40,57 +35,6 @@ function seridiDoldur(albumler) {
   // Kesintisiz kayması için aynı satır iki kez eklenir; ikincisi ekran okuyuculardan gizlenir.
   serit.replaceChildren(satirOlustur(false), satirOlustur(true));
 }
-
-/* ---------- Yelpaze: üç kılıf, öndekinin plağı dönüyor ---------- */
-
-function yelpazeyiDoldur(albumler, onAlbum) {
-  const digerleri = albumler.filter((a) => a.id !== onAlbum.id);
-  const secilenler = [digerleri[3], digerleri[10], onAlbum].filter(Boolean);
-
-  yelpaze.replaceChildren();
-  secilenler.forEach((album, sira) => {
-    const kart = document.createElement("a");
-    kart.className = `yelpaze-kilif yelpaze-${sira + 1}`;
-    kart.href = `arsiv.html#${album.id}`;
-
-    const plak = document.createElement("span");
-    plak.className = "plak yelpaze-plak";
-    plak.setAttribute("aria-hidden", "true");
-    const merkez = document.createElement("span");
-    merkez.className = "plak-merkez";
-    plak.append(merkez);
-
-    const kapak = document.createElement("img");
-    kapak.src = kapakYolu(album);
-    kapak.alt = kapakAltMetni(album);
-    kapak.width = 300;
-    kapak.height = 300;
-
-    const yazi = document.createElement("span");
-    yazi.className = "yelpaze-yazi";
-    yazi.textContent = `${album.album}, ${album.sanatci}`;
-
-    kart.append(plak, kapak, yazi);
-    yelpaze.append(kart);
-  });
-  plakDurumunuAyarla(plakDonuyor);
-}
-
-/* ---------- Plağı çevir / durdur (classList) ---------- */
-
-function plakDurumunuAyarla(donuyor) {
-  plakDonuyor = donuyor;
-  const onPlak = yelpaze.querySelector(".yelpaze-3 .plak");
-  if (onPlak) {
-    onPlak.classList.toggle("donuyor", donuyor);
-  }
-  plakDugmesi.setAttribute("aria-pressed", String(donuyor));
-  plakDugmesi.textContent = donuyor ? "Plağı durdur" : "Plağı çevir";
-}
-
-plakDugmesi.addEventListener("click", () => {
-  plakDurumunuAyarla(!plakDonuyor);
-});
 
 /* ---------- Haftanın albümü ---------- */
 
@@ -153,16 +97,21 @@ function turleriGoster(albumler) {
 /* ---------- On yıllara göre raf ayıraçları ---------- */
 
 function onyillariGoster(albumler) {
-  const sayac = new Map();
+  // Her on yıl için o yılların plaklarını topla.
+  const gruplar = new Map();
   albumler.forEach((album) => {
     const onyil = Math.floor(album.yil / 10) * 10;
-    sayac.set(onyil, (sayac.get(onyil) || 0) + 1);
+    if (!gruplar.has(onyil)) {
+      gruplar.set(onyil, []);
+    }
+    gruplar.get(onyil).push(album);
   });
 
   onyilListesi.replaceChildren();
-  [...sayac.entries()]
+  [...gruplar.entries()]
     .sort((a, b) => a[0] - b[0])
-    .forEach(([onyil, adet]) => {
+    .forEach(([onyil, plaklar]) => {
+      const adet = plaklar.length;
       const satir = document.createElement("li");
       const baglanti = document.createElement("a");
       baglanti.className = "ayirac";
@@ -174,7 +123,19 @@ function onyillariGoster(albumler) {
       sayi.textContent = adet;
       const metin = document.createElement("span");
       metin.textContent = "plak kasada";
-      baglanti.append(sayi, metin);
+      // Kartta o yılların en fazla üç kapağı üst üste durur.
+      const kapaklar = document.createElement("span");
+      kapaklar.className = "ayirac-kapaklar";
+      plaklar.slice(0, 3).forEach((album) => {
+        const kapak = document.createElement("img");
+        kapak.src = kapakYolu(album);
+        kapak.alt = "";
+        kapak.width = 120;
+        kapak.height = 120;
+        kapak.loading = "lazy";
+        kapaklar.append(kapak);
+      });
+      baglanti.append(sayi, metin, kapaklar);
       satir.append(baglanti);
       onyilListesi.append(satir);
     });
@@ -190,7 +151,6 @@ async function anaSayfayiYukle() {
     durumGoster(haftaninDurum, null);
     const secilen = veri.albumler.find((a) => a.id === veri.haftaninAlbumu) || veri.albumler[0];
     seridiDoldur(veri.albumler);
-    yelpazeyiDoldur(veri.albumler, secilen);
     haftaninAlbumunuGoster(secilen);
     turleriGoster(veri.albumler);
     onyillariGoster(veri.albumler);

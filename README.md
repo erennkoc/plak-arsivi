@@ -18,7 +18,7 @@ Site yalnızca HTML, CSS ve JavaScript ile yazıldı. Hiçbir çerçeve ya da k�
 
 | Sayfa | Dosya | Açıklama |
 | --- | --- | --- |
-| Ana sayfa | `index.html` | Üstte fiyatlarıyla kayan bir "kasada" şeridi. Yelpaze gibi açılmış üç plak kılıfı; öndeki plak dönüyor (durdurulup çevrilebilir), kılıflar arşivde o plağa götürür. Haftanın albümü bandı, plak etiketi biçiminde tür bağlantıları (arşivi o türle açar), on yıllara göre plak sayıları ve durum puanının açıklaması. |
+| Ana sayfa | `index.html` | Üstte fiyatlarıyla kayan bir "kasada" şeridi, yanında kılıfından çıkan bir plak fotoğrafı. Dükkândan bir fotoğraf, haftanın albümü bandı, plak fotoğrafı üzerinde renkli etiketler biçiminde tür bağlantıları (arşivi o türle açar), on yıllara göre plak sayıları (her kartta o yılların kapakları) ve durum puanının açıklaması. |
 | Arşiv | `arsiv.html` | Masaüstünde kılıflar plak kasasındaki gibi eğik dizilir, üzerine gelince öne çıkar. Tıklanan plak üstteki pikap paneline konur ve döner. Albüm ya da sanatçı araması, tür ve on yıl süzgeci, sıralama, favorilere ekleme. Adres çubuğundaki `?tur=` ve `?onyil=` değerleriyle süzülmüş açılabilir. Telefonda ve tablette kasa ızgara olarak görünür. |
 | Favoriler | `favoriler.html` | localStorage'da saklanan favori plaklar, bir plağın arka kapağı gibi A ve B yüzlerine dizilir (A1, A2, B1...). Toplam fiyat, tek tek ya da topluca çıkarma. |
 | Albüm öner | `iletisim.html` | Kâğıt bir "arama fişi" görünümünde doğrulamalı form. Taslak otomatik kaydedilir, gönderilen öneriler yan tarafta listelenir. |
@@ -41,7 +41,7 @@ plak-arsivi/
 │   └── form.js            albüm öner formu
 └── img/
     ├── logo.svg, favicon.svg
-    ├── kapaklar/          albümler için temsili SVG kapaklar
+    ├── kapaklar/          albümler için temsili kapaklar (WebP)
     ├── fotograflar/       sayfalardaki dükkân fotoğrafları (yapay zekâ ile üretildi)
     └── ekran/             README ekran görüntüleri
 ```
@@ -54,23 +54,23 @@ plak-arsivi/
 | --- | --- |
 | En az 3 ayrı sayfa | `index.html`, `arsiv.html`, `favoriler.html`, `iletisim.html` (4 sayfa) |
 | Tüm sayfalarda ortak gezinme menüsü | Her sayfada `<nav class="ana-menu">`, ör. `index.html`, 25. satır |
-| Anlamsal etiketler | `index.html`: `header` 19, `nav` 25, `main` 41, `section` 42, `article` 69, `footer` 106. satır. Arşivde `section` ve `article` (pikap paneli), favorilerde her yüz bir `section` |
+| Anlamsal etiketler | `index.html`: `header` 19, `nav` 25, `main` 41, `section` 42, `article` 72, `footer` 109. satır. Arşivde `section` ve `article` (pikap paneli), favorilerde her yüz bir `section` |
 | Meta viewport | Her sayfada, ör. `index.html`, 5. satır |
 | Doğrulama nitelikli form | `iletisim.html`, 45. satır: `required` ve `minlength` (48), `type="email"` (53), `min`/`max` (yıl alanı, 71), `minlength="20"` (88) |
-| Görsellerde anlamlı alt metin | Logo: `index.html`, 21. satır. Dükkân fotoğrafları: `index.html`, 57. satır ve `arsiv.html`, 41. satır (diğer sayfalarda da aynı biçimde). Kapakların alt metni albüm ve sanatçı adıyla üretilir: `js/main.js`, 41. satır (`kapakAltMetni`), kullanım `js/arsiv.js`, 79 ve 130. satır |
+| Görsellerde anlamlı alt metin | Logo: `index.html`, 21. satır. Fotoğraflar: `index.html`, 53 ve 60. satır ve `arsiv.html`, 41. satır (diğer sayfalarda da aynı biçimde). Kapakların alt metni albüm ve sanatçı adıyla üretilir: `js/main.js`, 41. satır (`kapakAltMetni`), kullanım `js/arsiv.js`, 79 ve 130. satır |
 
 ### CSS
 
 | Gereksinim | Nerede |
 | --- | --- |
 | Tek harici stil dosyası | `css/style.css` |
-| Flexbox | Üst menü `.site-ust`: `css/style.css`, 268. satır. Masaüstünde plak kasası da flex ile dizilir (1500. satırdaki medya sorgusu içinde) |
-| CSS Grid | Plak kasası (telefon/tablet) `.kasa`: 1062. satır. Pikap paneli `.pikap-panel`: 875. satır. Haftanın albümü `.haftanin-album`: 567. satır. Tür etiketleri `.etiket-listesi`: 695. satır |
-| En az iki kırılma noktalı medya sorgusu | Telefon varsayılan; tablet `@media (min-width: 640px)` 1413. satır; masaüstü `@media (min-width: 1024px)` 1500. satır |
-| Mobilde açılıp kapanan menü | `.ana-menu` 305 ve `.ana-menu.acik` 324. satır. JS: `js/main.js`, 98-103. satır |
+| Flexbox | Üst menü `.site-ust`: `css/style.css`, 267. satır. Masaüstünde plak kasası da flex ile dizilir (1454. satırdaki medya sorgusu içinde) |
+| CSS Grid | Plak kasası (telefon/tablet) `.kasa`: 1016. satır. Pikap paneli `.pikap-panel`: 829. satır. Haftanın albümü `.haftanin-album`: 491. satır. Tür etiketleri `.etiket-listesi`: 647. satır |
+| En az iki kırılma noktalı medya sorgusu | Telefon varsayılan; tablet `@media (min-width: 640px)` 1367. satır; masaüstü `@media (min-width: 1024px)` 1454. satır |
+| Mobilde açılıp kapanan menü | `.ana-menu` 303 ve `.ana-menu.acik` 322. satır. JS: `js/main.js`, 98-103. satır |
 | CSS değişkenleri (`:root`) | `:root`: 8. satır. Gündüz modu değişkenleri `:root.gunduz`: 38. satır |
-| Geçiş ve animasyon | Menü geçişi (`transition`) 321. satır. Plağın dönme animasyonu `@keyframes don` 244. satır, `.plak.donuyor` 263. satır. Kasadaki kılıfların 3B eğimi (`rotateY`) 1584. satır. Ana sayfadaki kayan şerit `@keyframes serit-kay` 457. satır |
-| `:hover` ve `:focus` durumları | `a:hover` 113. satır, `:focus-visible` 118. satır, `input:focus` 1005. satır |
+| Geçiş ve animasyon | Menü geçişi (`transition`) 319. satır. Plağın dönme animasyonu `@keyframes don` 244. satır, `.plak.donuyor` 262. satır. Kasadaki kılıfların 3B eğimi (`rotateY`) 1542. satır. Ana sayfadaki kayan şerit `@keyframes serit-kay` 455. satır |
+| `:hover` ve `:focus` durumları | `a:hover` 113. satır, `:focus-visible` 118. satır, `input:focus` 959. satır |
 
 ### JavaScript: DOM ve olaylar
 
@@ -78,9 +78,9 @@ plak-arsivi/
 | --- | --- |
 | Harici .js dosyası, satır içi olay yok | Tüm kod `js/` klasöründe; HTML'de `onclick` vb. hiçbir satır içi olay yok |
 | En az 3 farklı olay (`addEventListener`) | `click` (`js/arsiv.js`, 218 ve 228), `input` (`js/arsiv.js`, 211), `change` (`js/arsiv.js`, 212), `submit` (`js/form.js`, 188), `keydown` (`js/main.js`, 113), `focusout` (`js/form.js`, 237), `storage` (`js/favoriler.js`, 119) |
-| JSON verisinden `createElement` ile dinamik öğe | Kasadaki kılıflar `kilifOlustur`: `js/arsiv.js`, 118. satır. Ana sayfadaki şerit, yelpaze, tür etiketleri ve on yıl kartları `js/anasayfa.js`, 21, 46, 129 ve 155. satır. Favori satırları `js/favoriler.js`, 15. satır |
+| JSON verisinden `createElement` ile dinamik öğe | Kasadaki kılıflar `kilifOlustur`: `js/arsiv.js`, 118. satır. Ana sayfadaki şerit, tür etiketleri ve on yıl kartları (kapak küçük resimleriyle) `js/anasayfa.js`, 16, 73 ve 99. satır. Favori satırları `js/favoriler.js`, 15. satır |
 | Arama veya filtreleme | `suzVeSirala`: `js/arsiv.js`, 170. satır (metin araması, tür, on yıl, sıralama) |
-| `classList` ile görünüm değiştirme | Gündüz/akşam modu `js/main.js`, 142. satır; mobil menü `js/main.js`, 103. satır; plağı çevir/durdur `js/anasayfa.js`, 85. satır; pikaba konan plağın kayma efekti `js/arsiv.js`, 105. satır |
+| `classList` ile görünüm değiştirme | Gündüz/akşam modu `js/main.js`, 142. satır; mobil menü `js/main.js`, 103. satır; pikaba konan plağın kayma efekti `js/arsiv.js`, 105. satır |
 
 ### JavaScript: veri
 
@@ -141,8 +141,8 @@ Not: `fetch` ile yerel `data.json` okumak, dosya doğrudan çift tıklanarak aç
 
 Bu projede yapay zekâ aracı olarak **Claude (Anthropic)** kullanıldı. Ödev metnindeki gereksinimler Claude'a verildi. Claude; sayfaların HTML yapısını, `css/style.css` dosyasını, `js/` klasöründeki tüm JavaScript dosyalarını, `data.json` verisini, `img/kapaklar/` içindeki temsili SVG kapakları ve bu README'yi hazırladı. Tasarım aşamasında Claude'a `frontend-design` ve `ui-ux-pro-max` adlı tasarım yönergeleri yüklendi. Ana sayfa tasarımından önce Claude'a gerçek plak dükkânlarının siteleri (Rough Trade, Vinyl Me Please, Honest Jon's, Banquet Records) inceletildi; kayan şerit, kılıftan taşan plaklar ve etiket biçimli tür bağlantıları bu incelemeden ilham alınarak yeniden çizildi, bu sitelerden kod ya da görsel alınmadı. Ekran görüntüleri de Claude tarafından tarayıcıda otomatik alındı.
 
-`img/fotograflar/` klasöründeki dört fotoğraf (plak kasası, pikap, dükkân içi, dinleme köşesi) gerçek fotoğraf değildir; Claude'un yazdığı açıklamalarla **Higgsfield** üzerinden yapay zekâ ile üretildi ve WebP biçimine sıkıştırıldı. Konu seçimi (plak dükkânı arşivi), tasarımın yeniden yapılması isteği, yayın platformu ve teslim kararları bana aittir. Kodun tamamını okudum ve her bölümün ne yaptığını açıklayabilirim.
+`img/fotograflar/` klasöründeki fotoğraflar (kılıftan çıkan plak, üstten plak, plak kasası, pikap, dükkân içi, dinleme köşesi) gerçek fotoğraf değildir; Claude'un yazdığı açıklamalarla **Higgsfield** üzerinden yapay zekâ ile üretildi ve WebP biçimine sıkıştırıldı. Konu seçimi (plak dükkânı arşivi), tasarımın yeniden yapılması isteği, yayın platformu ve teslim kararları bana aittir. Kodun tamamını okudum ve her bölümün ne yaptığını açıklayabilirim.
 
 Hazır şablon ya da başka bir projeden kod kopyalanmadı.
 
-Kapak görselleri gerçek albüm kapakları değildir; telif haklarına saygı için her albüme özel soyut desenler çizildi.
+Kapak görselleri gerçek albüm kapakları değildir; telif haklarına saygı için her albüme özel soyut desenler çizildi. Bu desenler, Higgsfield ile üretilen eskimiş bir plak kılıfı dokusuyla birleştirilip üzerine albüm adını taşıyan bir etiket eklenerek fotoğraf görünümlü kapaklara dönüştürüldü.

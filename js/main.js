@@ -15,7 +15,7 @@ function fiyatBicimle(tutar) {
 
 /** Albüm kimliğinden kapak görselinin yolunu üretir. */
 function kapakYolu(album) {
-  return `img/kapaklar/${album.id}.svg`;
+  return `img/kapaklar/${album.id}.webp`;
 }
 
 /** Plak durum puanının (1-4) adları. */
@@ -39,7 +39,7 @@ function durumOgesi(puan) {
 
 /** Kapak görseli için anlamlı alt metin. */
 function kapakAltMetni(album) {
-  return `${album.sanatci}, ${album.album} (${album.yil}) albümü için temsili, soyut kapak çizimi`;
+  return `${album.sanatci}, ${album.album} (${album.yil}): eskimiş kılıf üzerinde soyut desen ve albüm adını taşıyan etiketle temsili kapak`;
 }
 
 /** data.json dosyasını fetch ve async/await ile okur; sorun olursa hata fırlatır. */
