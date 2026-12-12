@@ -19,11 +19,11 @@ Site yalnızca HTML, CSS ve JavaScript ile yazıldı. Hiçbir çerçeve ya da k�
 | Sayfa | Dosya | Açıklama |
 | --- | --- | --- |
 | Ana sayfa | `index.html` | Üstte fiyatlarıyla kayan bir "kasada" şeridi, yanında kılıfından çıkan bir plak fotoğrafı. Dükkândan bir fotoğraf, haftanın albümü bandı, plak fotoğrafı üzerinde renkli etiketler biçiminde tür bağlantıları (arşivi o türle açar), fotoğraflı "Kasadaki sanatçılar" kartları, on yıllara göre plak sayıları (her kartta o yılların kapakları) ve durum puanının açıklaması. |
-| Arşiv | `arsiv.html` | Masaüstünde kılıflar plak kasasındaki gibi eğik dizilir, üzerine gelince öne çıkar. Tıklanan plak üstteki pikap paneline konur ve döner. Albüm ya da sanatçı araması, tür ve on yıl süzgeci, sıralama, favorilere ekleme. Adres çubuğundaki `?tur=` ve `?onyil=` değerleriyle süzülmüş açılabilir. Telefonda ve tablette kasa ızgara olarak görünür. |
+| Arşiv | `arsiv.html` | Masaüstünde kılıflar plak kasasındaki gibi eğik dizilir, üzerine gelince öne çıkar. Tıklanan plak üstteki pikap paneline konur ve döner. Albüm ya da sanatçı araması, tür ve on yıl süzgeci, sıralama, favorilere ekleme. Adres çubuğundaki `?tur=` ve `?onyil=` değerleriyle süzülmüş açılabilir. Seçilen plağın 30 saniyelik önizlemesi `ses/<albüm-id>.mp3` dosyasından çalınabilir; çalarken plak döner, dosya yoksa ekranda bilgi verilir. Telefonda ve tablette kasa ızgara olarak görünür. |
 | Favoriler | `favoriler.html` | localStorage'da saklanan favori plaklar, bir plağın arka kapağı gibi A ve B yüzlerine dizilir (A1, A2, B1...). Toplam fiyat, tek tek ya da topluca çıkarma. |
 | Albüm öner | `iletisim.html` | Kâğıt bir "arama fişi" görünümünde doğrulamalı form. Taslak otomatik kaydedilir, gönderilen öneriler yan tarafta listelenir. |
 
-İki görünüm vardır: varsayılan **akşam modu** (koyu yeşil) ve **gündüz modu** (pembe). Seçim localStorage'da saklanır.
+İki görünüm vardır: varsayılan **akşam modu** (siyaha yakın koyu renkler) ve **gündüz modu** (pembe). Seçim localStorage'da saklanır.
 
 ## Klasör yapısı
 

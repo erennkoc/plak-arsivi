@@ -17,6 +17,11 @@ const pikapPanel = document.getElementById("pikap-panel");
 const pikapGorsel = pikapPanel.querySelector(".pikap-gorsel");
 const seciliKapak = document.getElementById("secili-kapak");
 const seciliFavori = document.getElementById("secili-favori");
+const calDugmesi = document.getElementById("cal-dugmesi");
+const calarDurum = document.getElementById("calar-durum");
+const onizleme = document.getElementById("onizleme");
+const seciliPlak = document.getElementById("secili-plak");
+const ONIZLEME_SURESI = 30; // saniye
 
 let tumAlbumler = [];
 let seciliOnyil = "";
@@ -72,8 +77,55 @@ function favoriDugmesiniGuncelle(favoriMi) {
 }
 
 /** Seçilen plağı pikaba koyar: kapak, dönen plak ve künye güncellenir. */
+/* ---------- Şarkı önizlemesi (ses/<albüm-id>.mp3) ---------- */
+
+function calariDurdur(mesaj = "") {
+  onizleme.pause();
+  seciliPlak.classList.remove("donuyor");
+  calDugmesi.setAttribute("aria-pressed", "false");
+  calDugmesi.textContent = "▶ Önizlemeyi çal";
+  calarDurum.textContent = mesaj;
+}
+
+async function calariBaslat() {
+  try {
+    await onizleme.play();
+    seciliPlak.classList.add("donuyor");
+    calDugmesi.setAttribute("aria-pressed", "true");
+    calDugmesi.textContent = "❚❚ Durdur";
+    const album = tumAlbumler.find((a) => a.id === seciliAlbumId);
+    calarDurum.textContent = album && album.parca ? `Çalıyor: ${album.parca}` : "Çalıyor";
+  } catch (hata) {
+    calariDurdur("Bu plak için önizleme henüz eklenmedi.");
+  }
+}
+
+calDugmesi.addEventListener("click", () => {
+  if (onizleme.paused) {
+    calariBaslat();
+  } else {
+    calariDurdur();
+  }
+});
+
+// Önizleme en fazla 30 saniye çalar, bitince plak durur.
+onizleme.addEventListener("timeupdate", () => {
+  if (onizleme.currentTime >= ONIZLEME_SURESI) {
+    calariDurdur("Önizleme bitti.");
+    onizleme.currentTime = 0;
+  }
+});
+onizleme.addEventListener("ended", () => calariDurdur("Önizleme bitti."));
+onizleme.addEventListener("error", () => {
+  if (calDugmesi.getAttribute("aria-pressed") === "true" || onizleme.getAttribute("src")) {
+    calariDurdur(onizleme.error ? "Bu plak için önizleme henüz eklenmedi." : "");
+  }
+});
+
 function pikabaKoy(album) {
   seciliAlbumId = album.id;
+  calariDurdur();
+  onizleme.src = `ses/${album.id}.mp3`;
 
   seciliKapak.src = kapakYolu(album);
   seciliKapak.alt = kapakAltMetni(album);
