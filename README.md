@@ -1,6 +1,7 @@
 # Plak Arşivi
 
-**Canlı site:** https://plak-arsivi-beta.vercel.app
+**Canlı site:** https://erennkoc.github.io/plak-arsivi/  
+**Canlı site (Vercel, aynı sürüm):** https://plak-arsivi-beta.vercel.app  
 **GitHub deposu:** https://github.com/erennkoc/plak-arsivi
 
 **Öğrenci:** Eren Koç, 231401015
